@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "rpg": "COF V2",
+  "schema": [
+    { "id": "force", "label": "Force", "type": "number" },
+    { "id": "dexterite", "label": "Dextérité", "type": "number" },
+    { "id": "constitution", "label": "Constitution", "type": "number" },
+    { "id": "intelligence", "label": "Intelligence", "type": "number" },
+    { "id": "sagesse", "label": "Sagesse", "type": "number" },
+    { "id": "charisme", "label": "Charisme", "type": "number" },
+    { "id": "chance", "label": "Points de chance", "type": "number" },
+    { "id": "initiative", "label": "Initiative", "type": "number" },
+    { "id": "defense", "label": "Défense", "type": "number" },
+    { "id": "recuperation", "label": "Dés de récupération", "type": "number" },
+    { "id": "niveau", "label": "Niveau", "type": "number" },
+    { "id": "contact", "label": "Attaque au contact", "type": "number" },
+    { "id": "distance", "label": "Attaque à distance", "type": "number" },
+    { "id": "magique", "label": "Attaque magique", "type": "number" }
+  ],
+  "personnages": [
+    {
+      "nom": "Brune la Forge",
+      "joueur": "Maëlle",
+      "valeurs": { "force": 0, "dexterite": 2, "constitution": 4, "intelligence": 1, "sagesse": 3, "charisme": 0, "chance": 2, "initiative": 10, "defense": 14, "recuperation": 3, "niveau": 3, "contact": 3, "distance": 4, "magique": 0 },
+      "experience": {
+        "courant": [{ "description": "Défendre le pont", "xp": 25 }],
+        "historique": [{ "date": "2026-11-07T20:00:00.000Z", "entrees": [{ "description": "Explorer le vieux moulin", "xp": 100 }] }]
+      }
+    },
+    {
+      "nom": "Silex",
+      "joueur": "Noam",
+      "valeurs": { "force": 3, "dexterite": 0, "constitution": 2, "intelligence": 4, "sagesse": 1, "charisme": 3, "chance": 0, "initiative": 11, "defense": 15, "recuperation": 1, "niveau": 3, "contact": 4, "distance": 5, "magique": 1 },
+      "experience": {
+        "courant": [{ "description": "Trouver le passage secret", "xp": 30 }],
+        "historique": [{ "date": "2026-11-07T20:00:00.000Z", "entrees": [{ "description": "Explorer le vieux moulin", "xp": 100 }] }]
+      }
+    },
+    {
+      "nom": "Ortie",
+      "joueur": "Inès",
+      "valeurs": { "force": 1, "dexterite": 3, "constitution": 0, "intelligence": 2, "sagesse": 4, "charisme": 1, "chance": 3, "initiative": 12, "defense": 16, "recuperation": 4, "niveau": 3, "contact": 5, "distance": 6, "magique": 2 },
+      "experience": {
+        "courant": [{ "description": "Déchiffrer les runes", "xp": 35 }],
+        "historique": [{ "date": "2026-11-07T20:00:00.000Z", "entrees": [{ "description": "Explorer le vieux moulin", "xp": 100 }] }]
+      }
+    },
+    {
+      "nom": "Lune d’Ambre",
+      "joueur": "Lina",
+      "valeurs": { "force": 4, "dexterite": 1, "constitution": 3, "intelligence": 0, "sagesse": 2, "charisme": 4, "chance": 1, "initiative": 13, "defense": 14, "recuperation": 2, "niveau": 3, "contact": 6, "distance": 4, "magique": 3 },
+      "experience": {
+        "courant": [{ "description": "Apaiser les esprits", "xp": 40 }],
+        "historique": [{ "date": "2026-11-07T20:00:00.000Z", "entrees": [{ "description": "Explorer le vieux moulin", "xp": 100 }] }]
+      }
+    },
+    {
+      "nom": "Tarin des Routes",
+      "joueur": "Sami",
+      "valeurs": { "force": 2, "dexterite": 4, "constitution": 1, "intelligence": 3, "sagesse": 0, "charisme": 2, "chance": 4, "initiative": 14, "defense": 15, "recuperation": 0, "niveau": 3, "contact": 3, "distance": 5, "magique": 4 },
+      "experience": {
+        "courant": [{ "description": "Rallier les villageois", "xp": 45 }],
+        "historique": [{ "date": "2026-11-07T20:00:00.000Z", "entrees": [{ "description": "Explorer le vieux moulin", "xp": 100 }] }]
+      }
+    },
+    {
+      "nom": "Miette",
+      "joueur": "Lou",
+      "valeurs": { "force": 0, "dexterite": 2, "constitution": 4, "intelligence": 1, "sagesse": 3, "charisme": 0, "chance": 2, "initiative": 15, "defense": 16, "recuperation": 3, "niveau": 3, "contact": 4, "distance": 6, "magique": 5 },
+      "experience": {
+        "courant": [{ "description": "Négocier avec le troll", "xp": 50 }],
+        "historique": [{ "date": "2026-11-07T20:00:00.000Z", "entrees": [{ "description": "Explorer le vieux moulin", "xp": 100 }] }]
+      }
+    }
+  ]
+}
