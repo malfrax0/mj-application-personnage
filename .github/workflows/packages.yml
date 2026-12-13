@@ -51,7 +51,29 @@ jobs:
           cmdline-tools-version: '12266719'
           packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
       - run: npm ci
-      - run: npm run android:build
+      - run: npm run android:sync
+      - name: Compiler l’APK de débogage
+        working-directory: android
+        shell: bash
+        run: |
+          log=$(mktemp)
+          trap 'rm -f -- "$log"' EXIT
+
+          for attempt in 1 2 3; do
+            if ./gradlew assembleDebug --console=plain 2>&1 | tee "$log"; then
+              exit 0
+            else
+              status=$?
+            fi
+
+            if (( attempt == 3 )) || ! grep -Eq 'https://repo\.maven\.apache\.org/.*Received status code 429 from server' "$log"; then
+              exit "$status"
+            fi
+
+            delay=$((attempt * 30))
+            echo "::warning::Maven Central limite les requêtes (HTTP 429). Nouvel essai Gradle dans ${delay}s."
+            sleep "$delay"
+          done
       - name: Vérifier et nommer l’APK
         run: |
           mkdir -p packages

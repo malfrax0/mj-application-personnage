@@ -29,6 +29,8 @@ Le [workflow Paquets multiplateformes](../.github/workflows/packages.yml) lance 
 
 Le job Android installe explicitement les outils en ligne de commande et le SDK 34 : `sdkmanager` n’a pas besoin d’être préinstallé sur le runner.
 
+Si Maven Central répond `HTTP 429` pendant la compilation Android, le job réessaie Gradle après 30 secondes, puis après 60 secondes si nécessaire. Si la limite persiste, relancez le job plus tard. Les autres erreurs de compilation ne déclenchent pas de nouvel essai automatique.
+
 Pour publier les fichiers sur [GitHub Releases](https://github.com/malfrax0/mj-application-personnage/releases), mettez à jour les versions de l’application si nécessaire, puis poussez un tag `vX.Y.Z` sur le commit à publier (par exemple `v1.0.0`). Le workflow crée la release seulement si les tests et tous les builds réussissent. Une release existante n’est pas écrasée.
 
 L’APK n’est pas destiné au Play Store. GitHub Actions utilise une clé de débogage du runner, qui peut différer d’un build à l’autre ; Android peut donc refuser une mise à jour sur place. L’installateur Windows n’est pas signé ; les apps macOS ont une signature ad hoc, sans certificat Developer ID ni notarisation. Aucune clé de distribution ni aucun secret supplémentaire ne sont nécessaires.
