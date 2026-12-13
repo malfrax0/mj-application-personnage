@@ -1,0 +1,12 @@
+appId: fr.personnagesrpg.app
+productName: Personnages RPG
+directories:
+  output: release
+files:
+  - dist/**/*
+  - electron/**/*
+linux:
+  category: Game
+  target: AppImage
+appImage:
+  artifactName: personnages-rpg-${version}-linux-${arch}.AppImage

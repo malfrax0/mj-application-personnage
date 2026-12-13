@@ -161,11 +161,17 @@ test("les définitions COF V2 et Cats importables correspondent aux fiches inté
   }
 });
 
-test("migre une définition historique à la lecture sans perdre ses champs ni sa disposition", async () => {
-  const content = await readFile(new URL("../exemple.rpg_character_def", import.meta.url), "utf8");
-  const current = JSON.parse(content);
+test("migre une définition historique à la lecture sans perdre ses champs ni sa disposition", () => {
+  const current = {
+    version: "1.0.0",
+    name: "Les Veilleurs",
+    schema: [
+      { id: "poste", label: "Poste", type: "select", options: ["Porte", "Rempart"] },
+      { id: "vigilance", label: "Vigilance", type: "number" }
+    ],
+    layout: [{ label: "Patrouille", direction: "grid", fields: ["poste", "vigilance"] }]
+  };
   const legacy = { ...current, version: 1 };
-  assert.equal(current.version, "1.0.0");
   assert.deepEqual(parseDefinition(JSON.stringify(legacy)), current);
   const data = fileFromDefinition(legacy);
   data.personnages.push(newCharacter(data.schema, "Alix", "Camille"));

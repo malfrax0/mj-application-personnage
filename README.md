@@ -45,6 +45,11 @@ Sur Linux et Android, l’enregistrement automatique écrit dans le fichier **5 
 
 ## Lancer et compiler
 
+Pour installer sans Node.js, téléchargez l’**AppImage Linux x86‑64** ou l’**APK Android de débogage** depuis [GitHub Releases](https://github.com/malfrax0/mj-application-personnage/releases).
+
+- **Linux :** rendez l’AppImage exécutable (`chmod +x personnages-rpg-*-linux-x86_64.AppImage`), puis ouvrez-la.
+- **Android :** transférez l’APK sur l’appareil et ouvrez-le. Si Android refuse une mise à jour à cause d’une signature différente, exportez vos sauvegardes avant de désinstaller la version précédente : la désinstallation peut effacer la copie locale.
+
 Exécutez les commandes depuis le dossier du projet. Installez **Node.js 22.12+** et npm.
 
 ### Linux · ouvrir l’application de bureau
@@ -55,6 +60,8 @@ npm run desktop
 ```
 
 Cette commande compile l’interface et lance Electron.
+
+Pour construire l’AppImage x86‑64, utilisez `npm run desktop:build`. Le fichier est généré dans `release/`.
 
 ### Android · compiler et installer l’APK
 

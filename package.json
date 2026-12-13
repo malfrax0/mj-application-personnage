@@ -8,6 +8,7 @@
     "dev": "vite --host",
     "build": "vite build",
     "desktop": "npm run build && electron .",
+    "desktop:build": "npm run build && electron-builder --linux AppImage --x64 --publish never",
     "android:sync": "npm run build && cap sync android",
     "android:build": "npm run android:sync && cd android && ./gradlew assembleDebug",
     "test": "node --test"
@@ -20,6 +21,7 @@
   "devDependencies": {
     "@capacitor/cli": "^6.2.1",
     "electron": "^45.7.0",
+    "electron-builder": "26.18.0",
     "vite": "^8.4.2"
   }
 }

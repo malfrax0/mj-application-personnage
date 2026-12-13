@@ -18,9 +18,10 @@ Run commands from `application-personnages/`.
 | Tests | `npm test` |
 | Web build | `npm run build` |
 | Linux desktop app | `npm run desktop` |
+| Linux x86-64 AppImage | `npm run desktop:build` |
 | Android debug APK | `npm run android:build` |
 
-Do not run `npm run build` and `npm run android:build` concurrently; both write `dist/`.
+Do not run the web, desktop packaging, and Android builds concurrently in the same checkout; they all write `dist/`.
 
 ## Validation
 
@@ -53,3 +54,4 @@ Do not run `npm run build` and `npm run android:build` concurrently; both write 
 | 2026-12-13 | Test built-in and importable Cats! La Mascarade definitions with model tests. | The new declarative sheet must validate and create autonomous character files. | Run the unit suite plus web and Android builds for this shared UI and model change. | Active |
 | 2026-12-13 | Test that the standalone COF V2 file matches the built-in definition after parsing. | Prevent the importable schema or layout from drifting. | The unit suite checks the actual template through the normal definition parser. | Active |
 | 2026-12-13 | Require the workspace RPG definition skill and migration regression tests for format changes. | Keep definition guidance current and protect older templates. | Update the skill with definition features; test legacy migration, unsupported versions, standalone parity, and independence from the save version. | Active |
+| 2026-12-13 | Build the debug APK and x86-64 AppImage in GitHub Actions after tests pass. | Verify both packages and make them downloadable. | The jobs validate the APK signature and AppImage extraction; only a pushed `vX.Y.Z` tag can publish both artifacts to GitHub Releases. | Active |
