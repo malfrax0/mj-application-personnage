@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "name": "COF V2",
+  "schema": [
+    { "id": "force", "label": "Force", "type": "number" },
+    { "id": "dexterite", "label": "Dextérité", "type": "number" },
+    { "id": "constitution", "label": "Constitution", "type": "number" },
+    { "id": "intelligence", "label": "Intelligence", "type": "number" },
+    { "id": "sagesse", "label": "Sagesse", "type": "number" },
+    { "id": "charisme", "label": "Charisme", "type": "number" },
+    { "id": "chance", "label": "Points de chance", "type": "number" },
+    { "id": "initiative", "label": "Initiative", "type": "number" },
+    { "id": "defense", "label": "Défense", "type": "number" },
+    { "id": "recuperation", "label": "Dés de récupération", "type": "number" },
+    { "id": "niveau", "label": "Niveau", "type": "number" },
+    { "id": "contact", "label": "Attaque au contact", "type": "number" },
+    { "id": "distance", "label": "Attaque à distance", "type": "number" },
+    { "id": "magique", "label": "Attaque magique", "type": "number" }
+  ],
+  "layout": [
+    { "label": "Caractéristiques", "direction": "vertical", "fields": ["force", "dexterite", "constitution", "intelligence", "sagesse", "charisme"] },
+    { "label": "Attaques", "direction": "horizontal", "fields": ["contact", "distance", "magique"] },
+    { "label": "Autres", "direction": "vertical", "fields": ["chance", "initiative", "defense", "recuperation"] },
+    { "label": "Expérience", "direction": "horizontal", "fields": ["niveau"] }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "appId": "fr.personnagesrpg.app",
+  "appName": "Personnages RPG",
+  "webDir": "dist",
+  "android": { "allowMixedContent": false }
+}

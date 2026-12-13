@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Personnages RPG</string>
+    <string name="title_activity_main">Personnages RPG</string>
+    <string name="package_name">fr.personnagesrpg.app</string>
+    <string name="custom_url_scheme">fr.personnagesrpg.app</string>
+</resources>

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "schema": [
+    { "id": "force", "label": "Force", "type": "number" },
+    { "id": "notes", "label": "Notes", "type": "text" },
+    { "id": "etat", "label": "État", "type": "select", "options": ["Actif", "Blessé", "Absent"] }
+  ],
+  "layout": [
+    { "label": "Caractéristiques", "direction": "vertical", "fields": ["force"] },
+    { "label": "Situation", "direction": "horizontal", "fields": ["etat"] },
+    { "label": "Notes", "direction": "grid", "fields": ["notes"] }
+  ],
+  "personnages": [
+    {
+      "nom": "Alix",
+      "joueur": "Camille",
+      "valeurs": { "force": 2, "notes": "Éclaireuse", "etat": "Actif" },
+      "experience": {
+        "courant": [
+          { "description": "Explorer la forêt", "xp": null }
+        ],
+        "historique": [
+          {
+            "date": "2026-12-13T10:00:00.000Z",
+            "entrees": [
+              { "description": "Sauver l'otage", "xp": 10 }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

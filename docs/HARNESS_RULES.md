@@ -1,0 +1,55 @@
+# Harness rules
+
+These rules define how agents work on and validate this project.
+
+## Before changing code
+
+1. Read `AGENTS.md` and every mandatory document in `docs/`.
+2. Inspect relevant code and tests before editing.
+3. Ask the user when a design choice materially changes behavior or file format.
+4. Do not change unrelated files or fix unrelated issues without permission.
+
+## Commands
+
+Run commands from `application-personnages/`.
+
+| Purpose | Command |
+| --- | --- |
+| Tests | `npm test` |
+| Web build | `npm run build` |
+| Linux desktop app | `npm run desktop` |
+| Android debug APK | `npm run android:build` |
+
+Do not run `npm run build` and `npm run android:build` concurrently; both write `dist/`.
+
+## Validation
+
+- Run `npm test` for every code change.
+- Run `npm run build` for UI, web or model changes.
+- Run `npm run android:build` for changes affecting Android, shared UI or files used on Android.
+- Use Chromium or Electron checks for interactive behavior such as layout, menus, dialogs, saving and gestures.
+- Use temporary profiles and files outside user data. Remove temporary harnesses and artifacts after validation.
+- Add focused tests for new or fixed behavior. Avoid tests that only restate constants or implementation details.
+- Documentation-only changes need no tests unless documentation tests exist.
+- Report what was not tested, especially Android behavior on a real device.
+
+## Completion checklist
+
+- Requested behavior is implemented and verified.
+- Existing behavior is preserved.
+- `README.md` is updated when users or file authors need the information.
+- Every affected decision log has a new entry.
+- Temporary files are removed.
+
+## Decision log
+
+| Date | Decision | Reason | Consequences | Status |
+| --- | --- | --- | --- | --- |
+| 2026-12-12 | Use Node’s built-in test runner. | Avoid unnecessary test dependencies. | Tests live in `test/` and run with `npm test`. | Active |
+| 2026-12-13 | Verify interactive features in Chromium or Electron. | Unit tests do not cover layout or native integration. | Temporary harnesses must be isolated and removed. | Active |
+| 2026-12-13 | Build the Android APK after relevant changes. | Detect Capacitor and Java integration failures. | APK builds are not real-device tests. | Active |
+| 2026-12-13 | Run web and Android builds sequentially. | Both commands write `dist/`. | Concurrent builds are forbidden. | Active |
+| 2026-12-13 | Make all four project documents mandatory reading. | Preserve decisions across future feature work. | Agents must update affected decision logs after changes. | Active |
+| 2026-12-13 | Test built-in and importable Cats! La Mascarade definitions with model tests. | The new declarative sheet must validate and create autonomous character files. | Run the unit suite plus web and Android builds for this shared UI and model change. | Active |
+| 2026-12-13 | Test that the standalone COF V2 file matches the built-in definition after parsing. | Prevent the importable schema or layout from drifting. | The unit suite checks the actual template through the normal definition parser. | Active |
+| 2026-12-13 | Require the workspace RPG definition skill and migration regression tests for format changes. | Keep definition guidance current and protect older templates. | Update the skill with definition features; test legacy migration, unsupported versions, standalone parity, and independence from the save version. | Active |
