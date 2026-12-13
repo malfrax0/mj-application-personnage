@@ -4,7 +4,7 @@
 
 Brune tient le pont. Ortie déchiffre les runes. Miette négocie avec le troll alors que personne n’avait prévu de négociation. Gardez leurs fiches sous les yeux et notez leurs exploits sans interrompre la partie.
 
-Personnages RPG fonctionne sur **Linux** et **Android**, sans compte ni serveur. Choisissez **Chroniques Oubliées Fantasy V2 (COF V2)**, **Cats! La Mascarade** ou votre propre modèle de fiche.
+Personnages RPG est une application pour **Linux, Windows, macOS et Android**, sans compte ni serveur. Choisissez **Chroniques Oubliées Fantasy V2 (COF V2)**, **Cats! La Mascarade** ou votre propre modèle de fiche.
 
 [Préparer la table](#préparer-la-table) · [Jouer une séance](#jouer-une-séance) · [Lancer et compiler](#lancer-et-compiler)
 
@@ -39,20 +39,22 @@ La fiche affiche le total de la séance et le total cumulé. **Nouvelle session*
 
 ### Sauvegardez avant de plier l’écran du MJ
 
-Sur Linux et Android, l’enregistrement automatique écrit dans le fichier **5 secondes après la dernière modification valide**, si une destination est disponible. Vous pouvez le désactiver dans **Fichier**. Pour enregistrer sans attendre, choisissez **Enregistrer** ; pour garder un état avant l’arrivée du dragon, choisissez **Enregistrer sous**.
+Dans l’application de bureau et sur Android, l’enregistrement automatique écrit dans le fichier **5 secondes après la dernière modification valide**, si une destination est disponible. Vous pouvez le désactiver dans **Fichier**. Pour enregistrer sans attendre, choisissez **Enregistrer** ; pour garder un état avant l’arrivée du dragon, choisissez **Enregistrer sous**.
 
 > **Astuce de MJ :** après un redémarrage, l’application peut restaurer une copie locale. Si elle contient des changements récents, enregistrez-la avant de rouvrir une ancienne sauvegarde. La copie locale ne remplace pas votre fichier de campagne.
 
 ## Lancer et compiler
 
-Pour installer sans Node.js, téléchargez l’**AppImage Linux x86‑64** ou l’**APK Android de débogage** depuis [GitHub Releases](https://github.com/malfrax0/mj-application-personnage/releases).
+Pour installer sans Node.js, téléchargez le paquet de votre système depuis [GitHub Releases](https://github.com/malfrax0/mj-application-personnage/releases).
 
 - **Linux :** rendez l’AppImage exécutable (`chmod +x personnages-rpg-*-linux-x86_64.AppImage`), puis ouvrez-la.
+- **Windows x64 :** ouvrez l’installateur `-windows-x64-setup.exe`. Windows SmartScreen peut afficher un avertissement, car l’installateur n’est pas signé.
+- **macOS :** ouvrez le `.dmg` `-macos-arm64` pour un Mac Apple Silicon, ou `-macos-x64` pour un Mac Intel. Faites glisser l’application dans **Applications**. Le paquet n’est pas notarié : macOS peut bloquer son premier lancement.
 - **Android :** transférez l’APK sur l’appareil et ouvrez-le. Si Android refuse une mise à jour à cause d’une signature différente, exportez vos sauvegardes avant de désinstaller la version précédente : la désinstallation peut effacer la copie locale.
 
 Exécutez les commandes depuis le dossier du projet. Installez **Node.js 22.12+** et npm.
 
-### Linux · ouvrir l’application de bureau
+### Linux, Windows et macOS · ouvrir l’application de bureau
 
 ```sh
 npm ci
@@ -61,7 +63,7 @@ npm run desktop
 
 Cette commande compile l’interface et lance Electron.
 
-Pour construire l’AppImage x86‑64, utilisez `npm run desktop:build`. Le fichier est généré dans `release/`.
+Pour construire un paquet dans `release/`, utilisez `npm run desktop:build` sur Linux, `npm run desktop:build:win` sur Windows, ou `npm run desktop:build:mac` sur un Mac (architecture de la machine).
 
 ### Android · compiler et installer l’APK
 

@@ -10,3 +10,16 @@ linux:
   target: AppImage
 appImage:
   artifactName: personnages-rpg-${version}-linux-${arch}.AppImage
+win:
+  target: nsis
+  signExecutable: false
+nsis:
+  artifactName: personnages-rpg-${version}-windows-${arch}-setup.exe
+mac:
+  category: public.app-category.games
+  target: dmg
+  identity: '-'
+  hardenedRuntime: false
+  notarize: false
+dmg:
+  artifactName: personnages-rpg-${version}-macos-${arch}.dmg

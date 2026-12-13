@@ -2,12 +2,12 @@
 
 ## Purpose
 
-Personnages RPG is a local character-sheet application for Linux and Android. It uses web technologies and edits custom JSON files without a server.
+Personnages RPG is a local character-sheet application for Linux, Windows, macOS and Android. It uses web technologies and edits custom JSON files without a server.
 
 ## Stack and entry points
 
 - **Vite** builds `index.html` and `src/` into `dist/`.
-- **Electron** (`electron/main.cjs`, `electron/preload.cjs`) provides the Linux shell, native menus and file dialogs.
+- **Electron** (`electron/main.cjs`, `electron/preload.cjs`) provides the Linux, Windows and macOS shell, native menus and file dialogs.
 - **Capacitor** (`android/`) provides the Android shell. `CharacterFiles.java` opens and saves Android documents.
 - **Zod** validates file contents in `src/model.js`.
 - The UI uses plain JavaScript and CSS, without a UI framework.
@@ -85,3 +85,4 @@ UTF-8 JSON with a string `version` (`X.Y.Z`), `name`, `schema` and optional `lay
 | 2026-12-13 | Render `nom` and `joueur` as text in the shared sheet header instead of a separate section. | Remove duplicate identity controls and free vertical space. | Both names remain required; file formats and RPG-specific layouts are unchanged. | Active |
 | 2026-12-13 | Version RPG definitions as `X.Y.Z`, independently of character saves. | Distinguish breaking format changes from revisions to a sheet. | Major `1` accepts legacy numeric `1` through in-memory migration; future breaking changes must ship tested migrations. | Active |
 | 2026-12-13 | Package the Electron desktop app as a Linux x86-64 AppImage with Electron Builder. | Let users run the desktop app without a Node.js development setup. | The AppImage bundles the Vite output and Electron entry points; the Android build remains Capacitor and Gradle. | Active |
+| 2026-12-13 | Package the same Electron app as an x64 Windows NSIS installer and native Apple Silicon and Intel macOS DMGs. | Distribute it to other desktop users without Node.js. | All desktop targets bundle the same renderer and Electron entry points. | Active |

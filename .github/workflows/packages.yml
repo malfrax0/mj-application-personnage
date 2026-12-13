@@ -1,4 +1,4 @@
-name: APK et AppImage
+name: Paquets multiplateformes
 
 on:
   push:
@@ -46,7 +46,10 @@ jobs:
           java-version: '17'
           cache: gradle
       - name: Installer le SDK Android 34
-        run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0'
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+        with:
+          cmdline-tools-version: '12266719'
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
       - run: npm ci
       - run: npm run android:build
       - name: Vérifier et nommer l’APK
@@ -90,10 +93,59 @@ jobs:
           path: release/personnages-rpg-*-linux-x86_64.AppImage
           if-no-files-found: error
 
+  desktop:
+    name: ${{ matrix.name }}
+    needs: tests
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows x64 (EXE)
+            runner: windows-2025
+            command: desktop:build:win
+            artifact: desktop-windows-x64
+            file: release/personnages-rpg-*-windows-x64-setup.exe
+          - name: macOS Apple Silicon (DMG)
+            runner: macos-15
+            command: desktop:build:mac
+            artifact: desktop-macos-arm64
+            file: release/personnages-rpg-*-macos-arm64.dmg
+          - name: macOS Intel (DMG)
+            runner: macos-15-intel
+            command: desktop:build:mac
+            artifact: desktop-macos-x64
+            file: release/personnages-rpg-*-macos-x64.dmg
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run ${{ matrix.command }}
+      - name: Vérifier l’image disque et la signature ad hoc
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          hdiutil verify release/personnages-rpg-*-macos-*.dmg
+          apps=(release/mac*/"Personnages RPG.app")
+          test "${#apps[@]}" -eq 1
+          test -f "${apps[0]}/Contents/Resources/app.asar"
+          codesign --verify --deep --strict "${apps[0]}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.file }}
+          if-no-files-found: error
+
   release:
-    name: Publier les deux paquets
+    name: Publier les paquets
     if: github.event_name == 'push' && github.ref_type == 'tag'
-    needs: [android, linux]
+    needs: [android, linux, desktop]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -114,6 +166,11 @@ jobs:
         with:
           name: linux-appimage
           path: packages
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: desktop-*
+          merge-multiple: true
+          path: packages
       - name: Créer la release GitHub
         env:
           GH_TOKEN: ${{ github.token }}
@@ -122,5 +179,8 @@ jobs:
           gh release create "$GITHUB_REF_NAME" \
             packages/personnages-rpg-android-debug.apk \
             packages/personnages-rpg-*-linux-x86_64.AppImage \
+            packages/personnages-rpg-*-windows-x64-setup.exe \
+            packages/personnages-rpg-*-macos-arm64.dmg \
+            packages/personnages-rpg-*-macos-x64.dmg \
             --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes \
-            --notes 'L’APK Android utilise une signature de débogage et ne convient pas à une publication sur le Play Store. L’AppImage cible Linux x86-64.'
+            --notes 'APK de débogage (hors Play Store). AppImage Linux x86-64. Installateur Windows x64 non signé. Images macOS Apple Silicon et Intel signées ad hoc et non notariées.'
