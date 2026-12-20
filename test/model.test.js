@@ -63,12 +63,28 @@ test("rejette les dispositions incomplètes, répétées ou contenant des champs
   assert.throws(() => parseFile(JSON.stringify(data)), /Champ inconnu/);
 });
 
+test("COF V2 conserve les sept caractéristiques dans l’ordre de la fiche", () => {
+  const data = fileFromDefinition(cofDefinition());
+  const character = newCharacter(data.schema, "A", "B");
+  data.personnages.push(character);
+  Object.assign(character.valeurs, { agilite: 2, perception: 3, volonte: -1 });
+  const saved = parseFile(serialize(data));
+  const fields = getLayout(saved)[0].fields;
+  assert.deepEqual(fields.map(id => saved.schema.find(field => field.id === id).label),
+    ["Force", "Agilité", "Constitution", "Intelligence", "Perception", "Volonté", "Charisme"]);
+  assert.deepEqual(fields.map(id => saved.personnages[0].valeurs[id]), [0, 2, 0, 0, 3, -1, 0]);
+});
+
 test("les anciens fichiers conservent leurs données et utilisent une disposition adaptée", () => {
   const cof = defaultFile();
+  const previous = ["force", "dexterite", "constitution", "intelligence", "sagesse", "charisme"];
+  cof.schema = [...previous, ...cof.layout.slice(1).flatMap(section => section.fields)]
+    .map(id => ({ id, label: id, type: "number" }));
   delete cof.layout;
   cof.personnages.push(newCharacter(cof.schema, "A", "B"));
   const parsed = parseFile(serialize(cof));
   assert.deepEqual(parsed, cof);
+  assert.deepEqual(getLayout(parsed)[0].fields, previous);
   assert.deepEqual(getLayout(parsed).map((section) => section.direction), ["vertical", "horizontal", "vertical", "horizontal"]);
   const other = { version: 1, schema: [{ id: "bio", label: "Bio", type: "text" }], personnages: [] };
   assert.deepEqual(getLayout(parseFile(serialize(other))), [{ label: "Caractéristiques", direction: "grid", fields: ["bio"] }]);

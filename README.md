@@ -12,6 +12,8 @@ Personnages RPG est une application pour **Linux, Windows, macOS et Android**, s
 
 *La table du Pont des Brumes : six fiches COF V2 en parallèle, en thème parchemin. Cliquez sur l’image pour l’agrandir.*
 
+Les nouveaux fichiers COF V2 affichent sept caractéristiques : Force, Agilité, Constitution, Intelligence, Perception, Volonté et Charisme. Les fichiers existants conservent leurs caractéristiques d’origine.
+
 ## Préparer la table
 
 1. **Ouvrez une table existante** avec **Fichier → Ouvrir**, ou partez de zéro avec **Fichier → Nouveau fichier**. Pour essayer les six fiches de la capture, téléchargez une copie du [Pont des Brumes](docs/demo-pont-des-brumes.rpg_characters) et ouvrez-la.
@@ -44,6 +46,12 @@ Dans l’application de bureau et sur Android, l’enregistrement automatique é
 > **Astuce de MJ :** après un redémarrage, l’application peut restaurer une copie locale. Si elle contient des changements récents, enregistrez-la avant de rouvrir une ancienne sauvegarde. La copie locale ne remplace pas votre fichier de campagne.
 
 ## Lancer et compiler
+
+Au démarrage, l’application de bureau installée consulte la dernière version stable sur GitHub, sans envoyer vos fiches. Elle fonctionne aussi hors ligne. **Plus tard** reporte la proposition au prochain démarrage. Après votre accord, l’application télécharge le paquet et vérifie son empreinte SHA-256 publiée par GitHub.
+
+- **Linux** : l’AppImage est remplacée sur place si vous en êtes propriétaire et pouvez écrire dans son dossier. Relancez-la pour utiliser la mise à jour.
+- **Windows** : enregistrez votre travail avant de choisir **Quitter et installer**.
+- **macOS** : dans l’image disque qui s’ouvre, faites glisser l’application dans Applications après avoir quitté la version précédente.
 
 Pour installer sans Node.js, téléchargez le paquet de votre système depuis [GitHub Releases](https://github.com/malfrax0/mj-application-personnage/releases).
 

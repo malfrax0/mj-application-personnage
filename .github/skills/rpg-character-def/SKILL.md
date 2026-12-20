@@ -18,6 +18,8 @@ Use this skill to author templates or extend what definitions can express. Read 
 
 ## Author or extend
 
+COF V2 `1.1.0` uses Force, Agilité, Constitution, Intelligence, Perception, Volonté and Charisme. Preserve the six-field fallback for older COF files without a layout.
+
 1. For a new template, start from `exemple.rpg_character_def` and use `"1.0.0"` with the current format. Keep IDs stable when possible. Use French for built-in labels and user-facing messages.
 2. For built-in changes, keep the standalone templates (`cats-la-mascarade.rpg_character_def`, `cof-v2.rpg_character_def`) in sync with `catsDefinition()` and `cofDefinition()` in `src/model.js`. COF derives its schema/layout from `defaultFile()`.
 3. For an engine feature, trace `parseDefinition()` and `fileFromDefinition()` in `src/model.js` through import, rendering, and save in `src/main.js`. Check how shared field/layout changes affect `parseFile()`, `serialize()`, `newCharacter()`, and saved sheets. Keep strict validation and render imported text as text. Do not execute data or add write access to the template.

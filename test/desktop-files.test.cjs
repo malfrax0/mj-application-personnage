@@ -21,9 +21,11 @@ test("ouvrir puis enregistrer modifie le fichier choisi, et enregistrer sous en 
       },
       ipcMain: { handle: (name, callback) => { handlers[name] = callback; }, on() {} }
     };
-    const script = await fs.readFile(path.join(__dirname, "../electron/main.cjs"), "utf8");
+    const main = require.resolve("../electron/main.cjs");
+    const requireMain = require("node:module").createRequire(main);
+    const script = await fs.readFile(main, "utf8");
     vm.runInNewContext(script, {
-      require: (name) => name === "electron" ? mockElectron : require(name),
+      require: (name) => name === "electron" ? mockElectron : requireMain(name),
       __dirname: path.join(__dirname, "../electron")
     });
     const opened = await handlers["file:open"]();

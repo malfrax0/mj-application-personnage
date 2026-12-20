@@ -1,4 +1,5 @@
-const { app, BrowserWindow, dialog, ipcMain, Menu } = require("electron");
+const { app, BrowserWindow, dialog, ipcMain, Menu, shell } = require("electron");
+const { checkForUpdates } = require("./updates.cjs");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 
@@ -35,6 +36,10 @@ app.whenReady().then(() => {
     }
   ]));
   window.loadFile(path.join(__dirname, "../dist/index.html"));
+  if (app.isPackaged) {
+    checkForUpdates({ app, dialog, shell, window }).catch(error =>
+      console.warn("Vérification des mises à jour impossible :", error.message));
+  }
 });
 
 ipcMain.handle("file:open", async (_event, definition = false) => {

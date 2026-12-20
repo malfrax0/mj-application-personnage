@@ -32,10 +32,14 @@ const experienceSchema = z.object({
 }).strict();
 
 const cofLayout = [
-  { label: "Caractéristiques", direction: "vertical", fields: ["force", "dexterite", "constitution", "intelligence", "sagesse", "charisme"] },
+  { label: "Caractéristiques", direction: "vertical", fields: ["force", "agilite", "constitution", "intelligence", "perception", "volonte", "charisme"] },
   { label: "Attaques", direction: "horizontal", fields: ["contact", "distance", "magique"] },
   { label: "Autres", direction: "vertical", fields: ["chance", "initiative", "defense", "recuperation"] },
   { label: "Expérience", direction: "horizontal", fields: ["niveau"] }
+];
+const legacyCofLayout = [
+  { ...cofLayout[0], fields: ["force", "dexterite", "constitution", "intelligence", "sagesse", "charisme"] },
+  ...cofLayout.slice(1)
 ];
 
 const characterFileVersion = 1;
@@ -139,7 +143,7 @@ export function fileFromDefinition(definition) {
 
 export function cofDefinition() {
   const { schema, layout } = defaultFile();
-  return { version: "1.0.0", name: "COF V2", schema, layout };
+  return { version: "1.1.0", name: "COF V2", schema, layout };
 }
 
 export function catsDefinition() {
@@ -210,18 +214,20 @@ export function archiveSession(experience, date = new Date()) {
 
 export function getLayout(data) {
   if (data.layout) return data.layout;
-  const cofFields = cofLayout.flatMap((section) => section.fields);
-  if (data.schema.length === cofFields.length &&
-      data.schema.every((field) => field.type === "number" && cofFields.includes(field.id))) {
-    return cofLayout;
+  for (const layout of [cofLayout, legacyCofLayout]) {
+    const cofFields = layout.flatMap((section) => section.fields);
+    if (data.schema.length === cofFields.length &&
+        data.schema.every((field) => field.type === "number" && cofFields.includes(field.id))) {
+      return layout;
+    }
   }
   return data.schema.length ? [{ label: "Caractéristiques", direction: "grid", fields: data.schema.map((field) => field.id) }] : [];
 }
 
 export function defaultFile() {
   const numbers = [
-    ["force", "Force"], ["dexterite", "Dextérité"], ["constitution", "Constitution"],
-    ["intelligence", "Intelligence"], ["sagesse", "Sagesse"], ["charisme", "Charisme"],
+    ["force", "Force"], ["agilite", "Agilité"], ["constitution", "Constitution"],
+    ["intelligence", "Intelligence"], ["perception", "Perception"], ["volonte", "Volonté"], ["charisme", "Charisme"],
     ["chance", "Points de chance"], ["initiative", "Initiative"], ["defense", "Défense"],
     ["recuperation", "Dés de récupération"], ["niveau", "Niveau"],
     ["contact", "Attaque au contact"], ["distance", "Attaque à distance"], ["magique", "Attaque magique"]
